@@ -31,6 +31,13 @@ func (a *App) deliveryTrackingEnabledForChannel(channelID string) bool {
 	return a.Channels().isChannelDeliveryTracked(channelID)
 }
 
+// DeliveryTrackingEnabledForChannel reports whether post delivery tracking is
+// active for the given channel (all-channels mode, or the channel is explicitly
+// in the tracked set). Exported for the API layer.
+func (a *App) DeliveryTrackingEnabledForChannel(channelID string) bool {
+	return a.deliveryTrackingEnabledForChannel(channelID)
+}
+
 func (a *App) shouldTrackDelivery(channel *model.Channel, post *model.Post) bool {
 	return channel != nil &&
 		post != nil && !post.IsSystemMessage() &&
