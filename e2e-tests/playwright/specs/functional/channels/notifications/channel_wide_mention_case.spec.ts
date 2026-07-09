@@ -34,7 +34,9 @@ test(
         // * Verify the notify-all confirmation modal appears (mention was recognized despite casing)
         const confirmModal = channelsPage.page.locator('#confirmModal');
         await expect(confirmModal).toBeVisible();
-        await expect(confirmModal.locator('.modal-title')).toContainText('Confirm sending notifications to entire channel');
+        await expect(confirmModal.locator('.modal-title')).toContainText(
+            'Confirm sending notifications to entire channel',
+        );
 
         // # Confirm sending the notification
         await confirmModal.locator('#confirmModalButton').click();

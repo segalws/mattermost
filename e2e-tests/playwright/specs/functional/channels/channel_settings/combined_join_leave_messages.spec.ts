@@ -1,7 +1,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {expect, test} from '@mattermost/playwright-lib';
+import {test} from '@mattermost/playwright-lib';
 
 /**
  * @objective Verify that users added to a public channel in one batch are combined into a single system
@@ -16,7 +16,7 @@ test(
         const channel = await adminClient.createPublicChannel(team.id, `Messages ${pw.random.id()}`);
         await adminClient.addToChannel(user.id, channel.id);
 
-        const {channelsPage, page} = await pw.testBrowser.login(user);
+        const {channelsPage} = await pw.testBrowser.login(user);
         await channelsPage.goto(team.name, channel.name);
         await channelsPage.toBeVisible();
 
