@@ -40,7 +40,7 @@ test(
         await expect.poll(() => backgroundColor(publicItem)).not.toBe(publicBgBefore);
 
         // * Verify the direct message item background changes on hover
-        const dmItem = channelsPage.sidebarLeft.container.getByRole('link', {name: new RegExp(adminUser.username)});
+        const dmItem = channelsPage.sidebarLeft.container.getByRole('link', {name: adminUser.username});
         await expect(dmItem).toBeVisible();
         const dmBgBefore = await backgroundColor(dmItem);
         await dmItem.hover();
