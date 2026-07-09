@@ -32,6 +32,7 @@ export default class ChannelsPage {
 
     readonly channelSettingsModal;
     readonly channelNotificationPreferencesModal;
+    readonly editChannelHeaderModal;
     readonly createTeamForm;
     readonly deletePostModal;
     readonly findChannelsModal;
@@ -80,6 +81,9 @@ export default class ChannelsPage {
         this.channelSettingsModal = new ChannelSettingsModal(page.getByRole('dialog', {name: 'Channel Settings'}));
         this.channelNotificationPreferencesModal = new components.ChannelNotificationPreferencesModal(
             page.getByRole('dialog', {name: 'Notification Preferences'}),
+        );
+        this.editChannelHeaderModal = new components.EditChannelHeaderModal(
+            page.getByRole('dialog', {name: /Edit Header/}),
         );
         this.keyboardShortcutsModal = page.getByRole('dialog', {name: /Keyboard shortcuts/});
         this.createTeamForm = new CreateTeamForm(page.getByTestId('create-team-form'));
